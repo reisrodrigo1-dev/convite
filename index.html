@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Convite especial para jantar com lasanha e vinho em Santo André. Rodrigo e Mariana convidam você!">
+    <meta name="keywords" content="convite, jantar, lasanha, vinho, Santo André">
+    <title>Convite para Jantar</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Poppins', sans-serif;
+            color: white;
+            overflow-x: hidden;
+        }
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            z-index: 10;
+            display: flex;
+            justify-content: center;
+            padding: 10px 0;
+        }
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin: 0 20px;
+            font-weight: 400;
+            transition: color 0.3s;
+        }
+        nav a:hover {
+            color: #ffcc00;
+        }
+        .section {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            position: relative;
+            opacity: 0;
+            transform: translateY(50px);
+            transition: opacity 1s ease, transform 1s ease;
+        }
+        .section.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 1;
+        }
+        .content {
+            z-index: 2;
+            position: relative;
+            max-width: 800px;
+            padding: 20px;
+        }
+        h1 {
+            font-size: 3em;
+            margin-bottom: 20px;
+            font-weight: 600;
+        }
+        p {
+            font-size: 1.5em;
+            line-height: 1.6;
+            font-weight: 300;
+        }
+        .icon {
+            font-size: 2em;
+            margin-bottom: 10px;
+            color: #ffcc00;
+        }
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2em;
+            }
+            p {
+                font-size: 1.2em;
+            }
+            nav a {
+                margin: 0 10px;
+                font-size: 0.9em;
+            }
+        }
+        .section1 {
+            background-image: url('https://images.unsplash.com/photo-1551782450-17144efb5723?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80'); /* Lasagna image */
+        }
+        .section2 {
+            background-image: url('https://images.unsplash.com/photo-1565299624946-b28f40a0ca4b?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80'); /* Lasagna image for menu */
+        }
+        .section3 {
+            background-image: url('https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80'); /* Wine image for details */
+        }
+        .section4 {
+            background-image: url('https://images.unsplash.com/photo-1449844908441-8829872d2607?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80'); /* House image for location */
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <a href="#convite">Convite</a>
+        <a href="#menu">Menu</a>
+        <a href="#acompanhamento">Acompanhamento</a>
+        <a href="#detalhes">Detalhes</a>
+    </nav>
+    <div id="convite" class="section section1">
+        <div class="content">
+            <i class="fas fa-envelope-open icon"></i>
+            <h1>Convite Especial</h1>
+            <p>Queridos cunhada e cunhado,</p>
+            <p>Estamos felizes em convidá-los para um jantar especial em nossa casa.</p>
+            <p>Preparem-se para uma noite deliciosa!</p>
+        </div>
+    </div>
+    <div id="menu" class="section section2">
+        <div class="content">
+            <i class="fas fa-utensils icon"></i>
+            <h1>O Menu</h1>
+            <p>Deliciosa lasanha caseira,</p>
+            <p>preparada com muito carinho.</p>
+        </div>
+    </div>
+    <div id="acompanhamento" class="section section3">
+        <div class="content">
+            <i class="fas fa-wine-glass-alt icon"></i>
+            <h1>Acompanhamento</h1>
+            <p>Um bom vinho para harmonizar,</p>
+            <p>e tornar a noite ainda mais especial.</p>
+        </div>
+    </div>
+    <div id="detalhes" class="section section4">
+        <div class="content">
+            <i class="fas fa-map-marker-alt icon"></i>
+            <h1>Detalhes e Local</h1>
+            <p>Data: 11 de outubro</p>
+            <p>Hora: 19h</p>
+            <p>Local: Rua Mauriti 145, apto 10, Santo André</p>
+            <p>Convidados por: Rodrigo e Mariana</p>
+            <p>Esperamos por vocês com ansiedade!</p>
+        </div>
+    </div>
+    <script>
+        // Smooth scrolling for nav links
+        document.querySelectorAll('nav a').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                target.scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+
+        // Parallax effect
+        window.addEventListener('scroll', function() {
+            const sections = document.querySelectorAll('.section');
+            sections.forEach(section => {
+                const scrollY = window.scrollY;
+                const rate = scrollY * -0.5;
+                section.style.backgroundPositionY = rate + 'px';
+            });
+        });
+
+        // Fade-in animation on scroll
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.section').forEach(section => {
+            observer.observe(section);
+        });
+    </script>
+</body>
+</html>
